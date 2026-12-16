@@ -9,15 +9,16 @@
     --hamburger-height: calc(var(--bar-height) * 3 + var(--hamburger-gap) * 2);
 
     /* palette: the only place where colors are defined */
-    --background-color: #2b2f6b;   /* page background, muted indigo        */
-    --foreground-color: #c9cbe0;   /* body text, soft lavender-grey        */
-    --highlight-color:  #e8838f;   /* accent, dusty coral                  */
-    --shadow-color:     #1b1d45;   /* deep ink: sidebar, tickets, shadows  */
-    --heading-color:    #eceef8;   /* headings, links, emphasis (off-white)*/
-    --surface-color:    #f4f2ef;   /* light cards, warm paper              */
-    --highlight-strong: #b4495a;   /* coral text on light surfaces         */
-    --on-highlight:     #1b1d45;   /* text on coral fills                  */
-    --muted-color:      #6b6b6b;   /* small print on light cards           */
+    /* EuroSciPy 2027 Leipzig: blue/yellow (Leipzig city colours), matches the 2027 logo */
+    --background-color: #12305f;   /* page background, deep Leipzig blue    */
+    --foreground-color: #c9d6ec;   /* body text, pale blue-grey             */
+    --highlight-color:  #f2c200;   /* accent, Leipzig yellow                */
+    --shadow-color:     #0b1f40;   /* deep ink: sidebar, tickets, shadows   */
+    --heading-color:    #f5f7fc;   /* headings, links, emphasis (off-white) */
+    --surface-color:    #f7f9fc;   /* light cards, cool paper               */
+    --highlight-strong: #1e5bb8;   /* accent text on light surfaces (blue)  */
+    --on-highlight:     #12305f;   /* text on yellow fills                  */
+    --muted-color:      #566175;   /* small print on light cards            */
 
     /* derived tints (computed from the palette above) */
     --highlight-shadow: color-mix(in srgb, var(--highlight-color) 45%, transparent);
