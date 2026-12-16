@@ -445,6 +445,49 @@ a.content-list--entry {
     }
 }
 
+/* desktop: always-visible horizontal navigation bar instead of the drawer */
+@media screen and (min-width: 64em) {
+    .hamburger-menu {
+        display: none;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        translate: none;
+        opacity: 1;
+        transition: none;
+        height: auto;
+        width: 100%;
+        /* align with the centered .content column on wide screens */
+        padding-block: 0.75rem;
+        padding-inline: max(var(--gutter), calc((100% - var(--content-max)) / 2 + var(--gutter)));
+        font-size: var(--step-0);
+        overflow: visible;
+    }
+
+    .main-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 2rem;
+    }
+
+    /* logo left, links right */
+    .navigation-link:first-child {
+        margin-right: auto;
+    }
+
+    .navigation-link img {
+        width: auto;
+        height: 2.5rem;
+    }
+
+    .content {
+        padding-top: 3rem;
+    }
+}
+
 
 /* Subsites */
 .cfp h4 {
