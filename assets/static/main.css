@@ -4,7 +4,6 @@
     --bar-width: 42px;
     --bar-height: 2px;
     --hamburger-gap: 6px;
-    --hamburger-margin: 1rem;
     --animation-timing: 433ms ease-in-out;
     --hamburger-height: calc(var(--bar-height) * 3 + var(--hamburger-gap) * 2);
 
@@ -25,6 +24,18 @@
     --divider-color:    color-mix(in srgb, var(--heading-color) 50%, transparent);
     --tint-subtle:      color-mix(in srgb, var(--background-color) 8%, transparent);
     --tint-line:        color-mix(in srgb, var(--background-color) 12%, transparent);
+
+    /* fluid type scale: rem part keeps zoom and user font size working,
+       vw part scales with the window, upper bound caps wide screens */
+    --step--1: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+    --step-0:  clamp(1rem,     0.95rem + 0.25vw, 1.1875rem); /* body 16 -> 19px */
+    --step-1:  clamp(1.25rem,  1.1rem  + 0.6vw,  1.625rem);  /* h3 */
+    --step-2:  clamp(1.5rem,   1.25rem + 1.1vw,  2.25rem);   /* h2 */
+    --step-3:  clamp(2rem,     1.5rem  + 2vw,    3.5rem);    /* h1 */
+
+    /* layout */
+    --gutter: clamp(1rem, 5vw, 6rem);
+    --content-max: 75rem;
 }
 
 /* resets */
@@ -51,7 +62,6 @@ html {
 body,
 html {
     height: 100%;
-    scroll-behavior: smooth;
 }
 
 nav ul,
@@ -87,7 +97,8 @@ a:not([class]) {
 /* typography */
 body {
     font-family: 'Helvetica Neue', 'IBM Plex Sans', Arial, sans-serif;
-    font-size: 18px;
+    font-size: var(--step-0);
+    line-height: 1.55;
     background-color: var(--background-color);
     color: var(--foreground-color);
 }
@@ -115,11 +126,16 @@ a {
     flex-direction: column;
     gap: var(--hamburger-gap);
     width: max-content;
-    position: absolute;
-    top: 2rem;
-    left: var(--hamburger-margin);
+    position: fixed;
+    top: 1.5rem;
+    left: var(--gutter);
     z-index: 1000;
     cursor: pointer;
+}
+
+.hamburger-menu:focus-within {
+    outline: 2px solid var(--highlight-color);
+    outline-offset: 6px;
 }
 
 .hamburger-menu::before,
@@ -176,9 +192,10 @@ a {
     height: 100vh;
     height: 100dvh;
     width: 100%;
-    padding-left: var(--hamburger-margin);
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
     z-index: 999;
-    font-size: 3em;
+    font-size: var(--step-2);
     overscroll-behavior: contain;
     overflow-y: auto;
 }
@@ -186,6 +203,17 @@ a {
 .hamburger-menu:has(input:checked)+.sidebar {
     translate: 0;
     opacity: 1;
+}
+
+.main-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    margin: 0;
+}
+
+.navigation-link img {
+    width: 10rem;
 }
 
 .navigation-link a:hover {
@@ -211,6 +239,21 @@ h4 {
     margin: 0.3em 0;
 }
 
+h1 {
+    font-size: var(--step-3);
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: var(--step-2);
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: var(--step-1);
+    line-height: 1.25;
+}
+
 p {
     margin: 1rem 0;
 }
@@ -220,8 +263,9 @@ p strong {
 }
 
 .content {
-    margin: 0 auto;
-    padding: 8rem 1rem 0 1rem;
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: 8rem var(--gutter) 0;
 }
 
 .content .hero {
@@ -375,19 +419,6 @@ a.content-list--entry {
 }
 
 @media screen and (min-width: 640px) {
-    body {
-        font-size: 2.4vw;
-    }
-
-    h1,
-    h2 {
-        font-size: 4.8vw;
-    }
-
-    h3 {
-        font-size: 3.2vw;
-    }
-
     .footer {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -411,36 +442,6 @@ a.content-list--entry {
     background-position: right center;
     background-size: contain;
     order: 2;
-    }
-}
-
-@media screen and (min-width: 800px) {
-    body {
-        font-size: 1.8vw;
-    }
-
-    h1 {
-        font-size: 4.4vw;
-    }
-
-    h2 {
-        font-size: 3.4vw;
-    }
-
-    h3 {
-        font-size: 2.5vw;
-    }
-
-    .navigation-link {
-        font-size: 4.4rem;
-    }
-
-    .content {
-        padding: 8rem 6rem 0 6rem;
-    }
-
-    :root {
-        --hamburger-margin: 6rem;
     }
 }
 
@@ -579,7 +580,7 @@ a.content-list--entry {
 .team-table {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    padding: 4em;
+    padding: var(--gutter) 0;
 }
 
 @media (min-width: 1600px) {
@@ -613,7 +614,8 @@ a.content-list--entry {
 }
 
 .map>iframe {
-    width: 70%;
+    width: 100%;
+    max-width: 50rem;
     height: 300px;
 }
 
