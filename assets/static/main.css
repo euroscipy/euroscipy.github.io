@@ -377,26 +377,28 @@ a.content-list--entry {
 }
 
 .stats {
-    margin-top: 6rem;
-    margin-bottom: 6rem;
-    font-weight: 200;
+    margin-block: 4rem;
+    font-size: var(--step--1);
+    font-weight: 300;
 }
 
 .stats ul {
     display: grid;
-    grid-gap: 1rem;
-    align-items: center;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    max-width: 48rem;
 }
 
 .stats li {
-    padding: .4em;
+    padding: 0.75rem 0.5rem;
     text-align: center;
 }
 
 .stats strong {
     display: block;
-    font-size: 4em;
+    font-size: var(--step-2);  /* same as h2 */
     font-weight: bold;
+    line-height: 1.1;
 }
 
 .stats ul li:nth-child(odd) {
