@@ -1,0 +1,13 @@
+_model: validate_certificate
+---
+title: Certificate of Attendance Validation Service
+---
+full_name: M****j M******i
+---
+conference: EuroSciPy 2026
+---
+hash: 8TZXKM
+---
+cert_type: attendee
+---
+_discoverable: no

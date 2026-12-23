@@ -1,0 +1,13 @@
+_model: validate_certificate
+---
+title: Certificate of Attendance Validation Service
+---
+full_name: P***r R******o
+---
+conference: EuroSciPy 2026
+---
+hash: 4ARAN3
+---
+cert_type: attendee
+---
+_discoverable: no

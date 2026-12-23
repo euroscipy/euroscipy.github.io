@@ -1,0 +1,13 @@
+_model: validate_certificate
+---
+title: Certificate of Attendance Validation Service
+---
+full_name: t***n K**z
+---
+conference: EuroSciPy 2026
+---
+hash: DHNUXC
+---
+cert_type: attendee
+---
+_discoverable: no

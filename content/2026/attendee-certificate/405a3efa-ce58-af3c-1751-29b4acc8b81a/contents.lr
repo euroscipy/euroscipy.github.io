@@ -1,0 +1,13 @@
+_model: validate_certificate
+---
+title: Certificate of Attendance Validation Service
+---
+full_name: J***s V*****t
+---
+conference: EuroSciPy 2026
+---
+hash: QFO--S
+---
+cert_type: attendee
+---
+_discoverable: no
