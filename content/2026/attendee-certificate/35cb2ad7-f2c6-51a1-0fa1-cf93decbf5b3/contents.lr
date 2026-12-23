@@ -1,0 +1,13 @@
+_model: validate_certificate
+---
+title: Certificate of Attendance Validation Service
+---
+full_name: L**a M*****e
+---
+conference: EuroSciPy 2026
+---
+hash: NCSQ1_
+---
+cert_type: attendee
+---
+_discoverable: no

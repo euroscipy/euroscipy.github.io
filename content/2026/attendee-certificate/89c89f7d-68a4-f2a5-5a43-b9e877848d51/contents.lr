@@ -1,0 +1,13 @@
+_model: validate_certificate
+---
+title: Certificate of Attendance Validation Service
+---
+full_name: R****n K********k
+---
+conference: EuroSciPy 2026
+---
+hash: ICIFFW
+---
+cert_type: attendee
+---
+_discoverable: no
